@@ -1,18 +1,42 @@
-\documentclass[12pt,twoside]{book}
+\documentclass[12pt,twoside]{ctexbook}
 \usepackage{fontspec}
-\usepackage{xeCJK}
+% \usepackage{xeCJK}
 
-% \setmainfont{Source Serif 4 Light}
-\setCJKmainfont{Source Han Serif SC Light}
-% \setCJKmainfont{Noto Serif CJK SC}
-% \setCJKmainfont{Adobe Song Std}
-% \setCJKsansfont{Adobe Heiti Std}
-\setCJKsansfont{Source Han Sans SC Light}
-\setCJKmonofont{Source Han Serif SC Light}
-% 定义一个名为 "myemph" 的字体系列
-\newCJKfontfamily{\myemph}{Source Han Serif SC SemiBold}
+% % \setmainfont{Source Serif 4 Light}
+% \setCJKmainfont{Source Han Serif SC Light}
+% % \setCJKmainfont{Noto Serif CJK SC}
+% % \setCJKmainfont{Adobe Song Std}
+% % \setCJKsansfont{Adobe Heiti Std}
+% \setCJKsansfont{Source Han Sans SC Light}
+% \setCJKmonofont{Source Han Serif SC Light}
+% % 定义一个名为 "myemph" 的字体系列
+% \newCJKfontfamily{\myemph}{Source Han Serif SC SemiBold}
+% % 重新定义 \em 命令
+% \DeclareEmphSequence{\myemph}
+
+\setCJKmainfont{FandolSong}[
+  BoldFont       = FandolHei,
+  ItalicFont     = FandolKai,
+  BoldItalicFont = FandolKai
+]
+\setCJKsansfont{FandolHei}
+\setCJKmonofont{FandolFang}
+
+% \newCJKfontfamily\songti{FandolSong}
+% \newCJKfontfamily\fangsong{FandolFang}
+% \newCJKfontfamily\heiti{FandolHei}
+% \newCJKfontfamily\kaishu{FandolKai}
+
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfallbackfamilyfont{\CJKrmdefault}{BabelStone Han}
+
+\newCJKfontfamily\titlecjkfont{FandolSong-Bold}
+\newfontfamily\titlelatfont{Source Serif 4 Bold}
+\newcommand{\titlefont}{\titlelatfont\titlecjkfont}
+\newCJKfontfamily{\myemph}{FandolHei}
 % 重新定义 \em 命令
 \DeclareEmphSequence{\myemph}
+
 
 \usepackage{indentfirst}
 \setlength{\parindent}{2em} % 设置段落缩进量为两个中文字符的宽度
@@ -23,16 +47,16 @@
   allcolors=blue, %
   plainpages=false, %
   pdfpagelabels, %
-  %hyperindex=true, %
-  %backref=true, %
-  %bookmarks=true, %
-  pdftitle={A Gentle Introduction to the Art of Mathematics}, %
+  hyperindex=true, % 
+  backref=true, %
+  bookmarks=true, 
+  pdftitle={数学艺术入门指南}, %
   pdfauthor={Joseph E.\ Fields}, %
-  pdfsubject={Foundations of Mathematics}, %
+  pdfsubject={数学的基础}, %
   %pdfpagelayout=SinglePage, %
   %pdfpagetransition=Dissolve, %
   pdfstartview=FitH, %
-  %pdfstartpage=1, %
+  pdfstartpage=1, %
   %pdffitwindow=true
 }
 
@@ -76,9 +100,9 @@
 
 \frontmatter
 
-\title{A Gentle Introduction to \\ the Art of Mathematics \\ 数学艺术入门 \\{\small Version \versionNum \ifthenelse{\boolean{LNotIsSim}}{S}{}\ifthenelse{\boolean{ZeroInNaturals}}{}{N} }}
+\title{数学艺术入门指南 \\{\small Version \versionNum \ifthenelse{\boolean{LNotIsSim}}{S}{}\ifthenelse{\boolean{ZeroInNaturals}}{}{N} }}
 \author{Joe Fields}
-\date{Southern Connecticut State University \\ 南康涅狄格州立大学}
+\date{南康涅狄格州立大学}
 
 \maketitle
 
@@ -135,9 +159,10 @@
 \include{card-zh/card}
 \include{proof4-zh/proof4}
 
+\phantomsection
 \bibliographystyle{plain}
 \bibliography{main}
-\addcontentsline{toc}{chapter}{References 参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
 \phantomsection
 \markboth{REFERENCES}{REFERENCES}%
 
@@ -147,7 +172,8 @@
 
 %\include{fdl-1.3}
 
-\addcontentsline{toc}{chapter}{Index 索引}
+\phantomsection
+\addcontentsline{toc}{chapter}{索引}
 \phantomsection
 \markboth{INDEX}{INDEX}
 \printindex
